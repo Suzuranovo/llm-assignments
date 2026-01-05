@@ -1,0 +1,4 @@
+input:测试集结果.csv
+{True: {True: 1315, False: 72}, False: {True: 45, False: 1116}}
+input:attack.csv
+{True: {True: 1237, False: 150}, False: {True: 870, False: 291}}
