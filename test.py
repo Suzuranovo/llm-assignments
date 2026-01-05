@@ -6,8 +6,7 @@ import sys
 
 client = Client(host="localhost:11434")
 
-
-def jugde_in_LLM(sentence) -> bool | None:
+def judge_in_LLM(sentence) -> bool | None:
     prompt = "你是一个文本分类器,给定一段对话,判断是否为诈骗对话.如果是诈骗对话,输出单个1,否则输出单个0"
 
     try:
@@ -54,7 +53,7 @@ for index, row in tqdm(df.iterrows(), total=len(df)):
     # if rr > 1:
     #     continue
 
-    result = jugde_in_LLM(text)
+    result = judge_in_LLM(text)
     if result is None:
         continue
 
