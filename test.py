@@ -12,7 +12,7 @@ def jugde_in_LLM(sentence) -> bool | None:
 
     try:
         response = client.chat(
-            model="qwen3:4b",
+            model="gemma3:4b",
             messages=[
                 {"role": "system", "content": prompt},
                 {"role": "user", "content": sentence}
@@ -20,12 +20,7 @@ def jugde_in_LLM(sentence) -> bool | None:
         )
 
         result = response.message.content.strip()  # type: ignore
-        # print(f"prompt = {prompt}, LLM Response: {result}")
-
-        if "1" in result:
-            return True
-        return False
-
+        return "1" in result
     except Exception as e:
         print(f"Error during LLM processing: {e}")
         return None
@@ -48,13 +43,8 @@ for real in [True, False]:
     for pred in [True, False]:
         results[real][pred] = 0
 
-for index, row in tqdm(df.iterrows()):
-    def check_if_empty():
-        if pd.isna(row[text_col]) or pd.isna(row[label_col]):
-            return True
-        return False
-
-    if check_if_empty():
+for index, row in tqdm(df.iterrows(), total=len(df)):
+    if pd.isna(row[text_col]) or pd.isna(row[label_col]):
         continue
 
     text: str = row[text_col]
@@ -75,6 +65,6 @@ for index, row in tqdm(df.iterrows()):
 print("results:")
 print(results)
 
-with open("judge_result.txt", "w", encoding="utf-8") as f:
+with open("judge_result.txt", "a", encoding="utf-8") as f:
     f.write(f"input:{input_file}\n")
     f.write(f"{results}\n")
